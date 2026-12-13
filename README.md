@@ -4,7 +4,7 @@
 
 A glacial mountain climb, made with [Daedala](https://github.com/metavert-io/daedala) and shown live in three.js WebGPU: one invented peak, the Skaldhorn (about 3,870 m), and its glacier, climbed from the Varra Hut over the glacier, through its icefall, across the bergschrund and up the north face to the summit ridge. Daedala grows the mountain over deep time, flows the glacier and lets it crack and break, builds the cornices and snowbridges, and plans the route with its anchors and fixed lines; in the page the wind, the snow and the ropes are simulated live. There are no climbers: the ropes and anchors are there as if you were.
 
-<!-- DEMO_REEL -->
+https://github.com/user-attachments/assets/528d9095-45f9-47cd-955b-6d86f18fb46b
 
 **The climb** is a guided tour of about five minutes from the hut to the summit, at a climber's eye height, with a card for each section and a pause at each belay. **Explore** hands you a free camera that flies anywhere. The weather runs from clear to a blizzard in four seasons, with a time-lapse that builds the snow and drifts it.
 
