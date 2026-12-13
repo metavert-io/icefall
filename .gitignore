@@ -1,0 +1,10 @@
+node_modules/
+.daedala/
+web/dist/
+dist/
+web/public/data/
+frozen/
+out/
+*.log
+.DS_Store
+local/

@@ -1,0 +1,75 @@
+{
+  "name": "icefall",
+  "title": "Icefall",
+  "description": "A glacial mountain climb: one invented peak (the Skaldhorn) and its glacier, grown with Daedala over deep time (uplift, rivers, ice), a shallow-ice glacier with crevasses, an icefall and seracs, rock faces from strata and joints, snow and wind, and fixed ropes where a climber would clip in. Live in three.js WebGPU.",
+  "thumbnail": {
+    "src": "thumbnail.jpg",
+    "alt": "The Skaldhorn from the air on a clear morning after snow: a glacier pours from a cirque under the north face, breaks into an icefall of leaning seracs and ends in a tongue inside its moraine loop, knife-edged aretes run off the summit, and snowy ranges fade into haze behind."
+  },
+  "cli": "node --import ./tools/register.mjs tools/daedala-cli.mjs",
+  "scenes": [
+    "scenes/*.ts"
+  ],
+  "bakes": [
+    {
+      "name": "deeptime",
+      "run": "node --import ./tools/register.mjs tools/deeptime.mjs",
+      "outputs": [
+        "frozen/**"
+      ],
+      "scenes": [
+        "scenes/deeptime.ts"
+      ],
+      "doc": "Deep time, frozen: the young range, its uplift, a million years of rivers (streampower) and an ice age carving it (the glacier op's sliding erosion), written to frozen/ for the massif to read. Run it first, and again only when deep time changes."
+    },
+    {
+      "name": "mountain",
+      "run": "node --import ./tools/register.mjs bake.mjs",
+      "outputs": [
+        "web/public/data/mountain/**"
+      ],
+      "scenes": [
+        "scenes/massif.ts",
+        "scenes/core.ts",
+        "scenes/far.ts"
+      ],
+      "doc": "The mountain's packs: the 4 m core and the far ring (terrain.*), the Skald Glacier's fields, crevasses, bergschrund and seracs (glacier.*, seracs.*), the rock faces and crags where the route meets them (faces.*, crag.*), the route's signed-distance volumes (sdf.*); landmarks measured on the result. Needs deeptime."
+    },
+    {
+      "name": "snow",
+      "run": "node --import ./tools/register.mjs bake-snow.mjs",
+      "outputs": [
+        "web/public/data/snow/**"
+      ],
+      "scenes": [
+        "scenes/snow.ts"
+      ],
+      "doc": "The aretes' cornices and the snowbridges over the glacier's crevasses (cornice.*, bridges.*). Needs the mountain."
+    },
+    {
+      "name": "route",
+      "run": "node --import ./tools/register.mjs tools/route-bake.mjs",
+      "outputs": [
+        "web/public/data/route/**"
+      ],
+      "scenes": [
+        "scenes/route.ts"
+      ],
+      "doc": "The climb planned over the mountain's ground with Daedala's route op (sections, pitches, anchors by rule), the fixed lines settled with the rope op, the guided climb's keys and cards (route.json). Needs the mountain."
+    }
+  ],
+  "outputs": [
+    "web/public/data/**"
+  ],
+  "params": "daedala.params.json",
+  "page": {
+    "dev": "http://127.0.0.1:5173/",
+    "preview": "http://127.0.0.1:4173/",
+    "run": "npm run dev",
+    "build": "npx vite build web",
+    "dist": "web/dist",
+    "entry": "index.html",
+    "shot": "node tools/shot.mjs <url> <out.png> 25000"
+  },
+  "daedala": ">=0.1.0"
+}

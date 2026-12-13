@@ -1,0 +1,55 @@
+/* The console's look: calm, dark, warm grey-green surfaces, one soft accent. No browser dialogs anywhere. */
+:root { --bg: #161c1a; --surface: #1f2725; --ink: #e3e2da; --muted: #8e948d; --soft: #b1b5ae; --accent: #9fc7b8; --warn: #d8b878; --bad: #efa69b;
+  --line: color-mix(in oklab, var(--ink) 12%, transparent); --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif; --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); font-family: var(--font); color: var(--ink); }
+canvas { display: block; }
+#err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; color: var(--bad); font-size: 15px; text-align: center; padding: 40px; z-index: 30; white-space: pre-wrap; }
+#hud { position: fixed; left: 24px; bottom: 20px; pointer-events: none; text-shadow: 0 1px 12px #000a; max-width: 620px; }
+#hud .k { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+#hud .t { font-size: 26px; font-weight: 600; margin-top: 3px; letter-spacing: -0.01em; }
+#hud .s { font-size: 13px; color: var(--soft); margin-top: 4px; line-height: 1.45; }
+#hud .st { font-size: 12px; color: var(--muted); margin-top: 6px; font-family: var(--mono); }
+#top { position: fixed; right: 20px; top: 16px; display: flex; gap: 8px; z-index: 5; }
+button { font-family: var(--font); }
+#top button, #panel button, #card button { background: color-mix(in oklab, var(--surface) 88%, var(--accent) 12%); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px; font-size: 12px; cursor: pointer; }
+#top button:hover, #panel button:hover, #card button:hover { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+#top button.on, #panel button.on { background: color-mix(in oklab, var(--surface) 55%, var(--accent) 45%); color: #161c1a; border-color: var(--accent); }
+#panel { position: fixed; right: 20px; top: 58px; bottom: 20px; display: flex; flex-direction: column; gap: 6px; width: 272px; font-size: 12px; overflow-y: auto; padding-right: 4px; z-index: 4; }
+#panel.hidden { display: none; }
+#panel .sec { background: color-mix(in oklab, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 7px; backdrop-filter: blur(6px); }
+#panel .sec h3 { margin: 0; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+#panel label.ctl { display: flex; flex-direction: column; gap: 3px; }
+#panel input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+#panel .row { display: flex; justify-content: space-between; gap: 8px; }
+#panel .v { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+#panel .note { color: var(--soft); line-height: 1.4; }
+#panel .btnrow { display: flex; gap: 6px; flex-wrap: wrap; }
+#panel .btnrow button { flex: 1; }
+#panel button:disabled { opacity: .35; cursor: default; }
+#panel select { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px; font-family: var(--font); font-size: 12px; }
+#caption { position: fixed; left: 50%; top: 7%; transform: translateX(-50%); text-align: center; pointer-events: none; opacity: 0; transition: opacity .9s; text-shadow: 0 1px 16px #000c; }
+#caption.on { opacity: 1; }
+#caption .k { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--soft); }
+#caption .t { font-size: 19px; margin-top: 7px; max-width: 760px; line-height: 1.4; }
+#card { position: fixed; left: 24px; top: 20px; width: 300px; background: color-mix(in oklab, var(--surface) 94%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 12.5px; display: none; z-index: 6; line-height: 1.45; }
+#card.on { display: block; }
+#card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+#card .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; color: var(--soft); }
+#card .kv b { color: var(--muted); font-weight: 500; }
+#toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; font-size: 12.5px; opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 8; }
+#toast.on { opacity: 1; }
+#start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; background: radial-gradient(ellipse at 50% 55%, #1d2624f0, #111614fc 72%); z-index: 20; transition: opacity .9s; }
+#start.gone { opacity: 0; pointer-events: none; }
+#start .k { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+#start .t { font-size: 60px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+#start .s { font-size: 15px; color: var(--soft); max-width: 640px; text-align: center; line-height: 1.55; }
+#start .row { display: flex; gap: 12px; margin-top: 6px; }
+#start button { background: color-mix(in oklab, var(--surface) 80%, var(--accent) 20%); color: var(--ink); border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent); border-radius: 10px; padding: 12px 22px; font-size: 15px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 190px; }
+#start button span { font-size: 11px; color: var(--muted); }
+#start button.alt { background: var(--surface); border-color: var(--line); }
+#start button:disabled { opacity: .3; cursor: default; }
+#bar { width: 400px; height: 4px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 8px; }
+#fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s; }
+#load { font-size: 12px; color: var(--muted); height: 16px; font-family: var(--mono); }
+.touring #panel, .touring #hud .s, .touring #hud .st { display: none; }
+.shot #hud, .shot #panel, .shot #start, .shot #caption, .shot #top, .shot #toast, .shot #card, .shot #perf { display: none !important; }
